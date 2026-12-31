@@ -14,6 +14,8 @@ python -m casflow.prepare --dataset weibo \
 python -m casflow.train --data prepared/weibo.pt --output results/weibo
 ```
 
+If you already installed PyArrow 26.0.0, rerun `python -m pip install -r requirements.txt` before preparing data. [PyArrow 26.0.1](https://arrow.apache.org/blog/2026/11/03/26.0.1-release/) fixes CVE-2026-111497 in the Brotli decoder bundled with its wheels.
+
 Download [cascades.zip](https://drive.google.com/file/d/1r-OHiiO9QdYH8sBc6tjmOd-vb_rJCYBo/view?usp=sharing) and extract it into `datasets/`. A small Weibo example is included at `datasets/sample.parquet`; see the [data format](datasets/README.md).
 
 Set `--observation` during preparation; the default is the first window below. Weibo and Twitter use seconds; APS uses days.
